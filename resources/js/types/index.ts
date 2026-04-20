@@ -36,6 +36,9 @@ export interface Project {
     title: string;
     tags: string[];
     description: string;
+    problem?: string;
+    solution?: string;
+    outcome?: string;
     githubUrl: string;
     projectUrl?: string;
     appType?: 'web' | 'apk';

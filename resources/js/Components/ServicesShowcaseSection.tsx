@@ -53,7 +53,21 @@ const groupedTools = [
 
 export default function ServicesShowcaseSection() {
     return (
-        <section className="section-surface bg-[#071826] py-20 sm:py-24">
+        <section className="section-surface relative overflow-hidden bg-[#071826] py-20 sm:py-24">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+                <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#2D63D6]/20 blur-[110px]" />
+                <div className="absolute right-[-80px] top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-cyan-400/10 blur-[140px]" />
+
+                <span className="absolute left-[8%] top-24 h-2 w-2 animate-[floatY_6s_ease-in-out_infinite] rounded-full bg-[#A2C5FF]/70" />
+                <span className="absolute left-[18%] top-44 h-1.5 w-1.5 animate-[floatY_7.4s_ease-in-out_infinite] rounded-full bg-[#DCEBFF]/60" />
+                <span className="absolute left-[26%] top-[62%] h-2 w-2 animate-[floatY_5.8s_ease-in-out_infinite] rounded-full bg-[#8CB7FF]/70" />
+                <span className="absolute left-[72%] top-28 h-1.5 w-1.5 animate-[floatY_8.2s_ease-in-out_infinite] rounded-full bg-[#DCEBFF]/65" />
+                <span className="absolute left-[82%] top-[52%] h-2 w-2 animate-[floatY_6.8s_ease-in-out_infinite] rounded-full bg-[#8CB7FF]/65" />
+                <span className="absolute left-[64%] top-[74%] h-1.5 w-1.5 animate-[floatY_7s_ease-in-out_infinite] rounded-full bg-[#B8D4FF]/60" />
+
+                <span className="absolute left-[10%] top-[36%] h-px w-28 rotate-[-12deg] bg-gradient-to-r from-transparent via-[#9FC4FF]/35 to-transparent" />
+                <span className="absolute left-[68%] top-[42%] h-px w-24 rotate-[14deg] bg-gradient-to-r from-transparent via-[#9FC4FF]/30 to-transparent" />
+            </div>
             <div className="mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8">
                 <div className="reveal-up mb-10 text-center sm:mb-12">
                     <h2 className="text-3xl font-extrabold tracking-tight text-[#F5F7FA] sm:text-4xl">

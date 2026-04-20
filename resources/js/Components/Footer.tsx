@@ -14,7 +14,7 @@ const socialIcons: Record<SocialLink['icon'], JSX.Element> = {
 
 export default function Footer({ name, socials }: FooterProps) {
     return (
-        <footer className="border-t border-white/5 bg-[#05131E] py-16">
+        <footer className="glass-surface border-t border-white/5 bg-[#05131E]/55 py-16">
             <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between px-5 text-center sm:flex-row sm:px-6 lg:px-8">
                 <div className="text-left">
                     <p className="text-xl font-bold tracking-tight text-[#F5F7FA]">{name}</p>

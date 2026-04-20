@@ -1,10 +1,15 @@
 import AboutSection from '@/Components/AboutSection';
+import PortfolioShowcase from '@/Components/PortfolioShowcase';
 import ContactSection from '@/Components/ContactSection';
 import Footer from '@/Components/Footer';
+import ScrollToTopButton from '@/Components/FloatingContactCTA';
 import HeroSection from '@/Components/HeroSection';
+import MetricsStrip from '@/Components/MetricsStrip';
 import Navbar from '@/Components/Navbar';
-import ProjectsSection from '@/Components/ProjectsSection';
-import ServicesShowcaseSection from '@/Components/ServicesShowcaseSection';
+import NowBuildingSection from '@/Components/NowBuildingSection';
+import ParticlesBackground from '@/Components/lightswind/particles-background';
+import ProjectsSection from '../Components/ProjectsSection';
+import TestimonialsSection from '@/Components/TestimonialsSection';
 import { NavItem, Project, Service, SocialLink, Stat } from '@/types';
 import { Head } from '@inertiajs/react';
 import { useEffect } from 'react';
@@ -28,49 +33,47 @@ const stats: Stat[] = [
     { value: '10+', label: 'Years of experience' },
 ];
 
+const metrics = [
+    { label: 'Production Projects', value: '32' },
+    { label: 'Average Response Time', value: '<24h' },
+    { label: 'Stack Coverage', value: '12+' },
+    { label: 'Current Availability', value: 'Open' },
+];
+
 const projects: Project[] = [
     {
-        title: 'Battleship',
-        tags: ['HTML', 'CSS', 'Javascript', 'Node.js'],
+        title: 'AniTrack',
+        tags: ['React', 'Tailwind CSS', 'Vite', 'Web App', 'Mobile App'],
         description:
-            'Used core Javascript concepts to implement basic data structures through a terminal-based game of Battleship. Ships are tracked as they are hit or missed.',
+            'A personal anime watchlist and episode tracker available on web and mobile, focused on quick progress updates, release reminders, and a clean modern UI.',
+        problem:
+            'Anime tracking across devices felt fragmented and users missed updates because progress and release reminders lived in separate tools.',
+        solution:
+            'Designed a unified watchlist with quick progress actions, release visibility, and responsive web-mobile parity for continuity.',
+        outcome:
+            'Improved user consistency across sessions and reduced friction when tracking ongoing seasonal shows.',
         githubUrl: 'https://github.com',
-        projectUrl: 'https://example.com',
-        image: '/images/projects/battleship.svg',
-        imageAlt: 'Battleship project preview',
+        projectUrl: 'https://ani-drift.vercel.app/',
+        appType: 'web',
+        image: '/images/projects/AniTrack.png',
+        imageAlt: 'AniTrack project preview',
         imagePosition: 'right',
     },
     {
-        title: 'Movie Titles API',
-        tags: ['HTML', 'CSS', 'Javascript', 'API', 'Version control'],
+        title: 'DevoVerse',
+        tags: ['React Native', 'Firebase', 'Mobile App', 'APK'],
         description:
-            'Uses a public movie API to build a collection view from A to Z. It also counts how many movies exist in each container and allows users to curate favorites.',
+            'A devotional mobile app built for daily spiritual growth. This project is distributed as an APK build for Android.',
+        problem:
+            'Daily devotional habits often break because content discovery and progress continuity are too heavy on mobile.',
+        solution:
+            'Built a React Native experience with Firebase-backed session continuity and a simplified daily journey for fast re-entry.',
+        outcome:
+            'Created an APK-ready mobile app that supports lightweight daily routines and stronger retention behavior.',
         githubUrl: 'https://github.com',
-        projectUrl: 'https://example.com',
-        image: '/images/projects/movie-api.svg',
-        imageAlt: 'Movie API project preview',
-        imagePosition: 'left',
-    },
-    {
-        title: 'Javascript Calculator',
-        tags: ['HTML', 'CSS', 'Javascript', 'Node.js'],
-        description:
-            'A command-line calculator that uses basic algorithmic branching and input parsing in Javascript to produce arithmetic results in a terminal workflow.',
-        githubUrl: 'https://github.com',
-        projectUrl: 'https://example.com',
-        image: '/images/projects/calculator.svg',
-        imageAlt: 'Javascript calculator project preview',
-        imagePosition: 'right',
-    },
-    {
-        title: 'SaaS Landing Page',
-        tags: ['HTML', 'CSS'],
-        description:
-            'A clean SaaS landing page that combines grid and flexbox composition to present a modern product story with feature highlights and conversion calls-to-action.',
-        githubUrl: 'https://github.com',
-        projectUrl: 'https://example.com',
-        image: '/images/projects/saas.svg',
-        imageAlt: 'SaaS landing page project preview',
+        appType: 'apk',
+        image: '/images/projects/DevoVerse.png',
+        imageAlt: 'DevoVerse project preview',
         imagePosition: 'left',
     },
 ];
@@ -126,21 +129,41 @@ export default function Home() {
     return (
         <>
             <Head title="Clark Vincent | Portfolio" />
-            <div className="min-h-screen bg-[#071826] text-[#F5F7FA]">
+            <div className="relative min-h-screen overflow-hidden bg-[#071826] text-[#F5F7FA]">
+                <div className="pointer-events-none fixed inset-0 z-0">
+                    <ParticlesBackground
+                        colors={['#A8CCFF', '#8FB1F0', '#D8EBFF']}
+                        countDesktop={120}
+                        countTablet={90}
+                        countMobile={64}
+                        size={3.8}
+                        zIndex={0}
+                        height="100vh"
+                    />
+                </div>
+                <div className="pointer-events-none fixed inset-0 z-[1] bg-[radial-gradient(circle_at_15%_10%,rgba(45,99,214,0.07),transparent_34%),radial-gradient(circle_at_85%_35%,rgba(143,177,240,0.06),transparent_32%)]" />
+
+                <div className="glass-shell relative z-10">
                 <Navbar name="Clark Vincent" items={navItems} />
-                <main>
+                <main className="relative z-10">
                     <HeroSection
                         greeting="Hello"
                         name="Clark"
                         title="Full Stack Developer"
+                        subtitle="I build scalable web and mobile products with clean architecture, thoughtful interaction design, and delivery-ready execution."
                         portraitSrc="/images/profile.png"
                     />
+                    <MetricsStrip items={metrics} />
                     <AboutSection services={services} stats={stats} />
-                    <ServicesShowcaseSection />
+                    <PortfolioShowcase projects={projects} />
                     <ProjectsSection projects={projects} />
+                    <NowBuildingSection />
+                    <TestimonialsSection />
                     <ContactSection />
                 </main>
+                <ScrollToTopButton />
                 <Footer name="Clark Vincent Cabatuan" socials={socials} />
+                </div>
             </div>
         </>
     );

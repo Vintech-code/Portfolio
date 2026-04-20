@@ -25,7 +25,7 @@ export default function PortfolioShowcase({ projects }: PortfolioShowcaseProps) 
     const tabs = ['Projects', 'Certificates', 'Tech Stack'];
 
     return (
-        <section className="relative w-full overflow-hidden border-y border-white/5 bg-[#071826]/45 py-24 backdrop-blur-[2px] sm:py-32">
+        <section className="section-surface glass-surface relative w-full overflow-hidden border-y border-white/5 bg-[#071826]/45 py-24 backdrop-blur-[2px] sm:py-32">
             {/* Ambient glowing blobs */}
             <div className="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-purple-600/20 blur-[120px]" />
             <div className="absolute bottom-0 right-0 translate-x-1/3 translate-y-1/3 w-[600px] h-[600px] rounded-full bg-blue-600/20 blur-[150px]" />
@@ -44,12 +44,20 @@ export default function PortfolioShowcase({ projects }: PortfolioShowcaseProps) 
                         <button
                             key={tab}
                             onClick={() => setActiveTab(tab)}
-                            className={`flex items-center gap-2 rounded-2xl px-8 py-4 text-sm font-semibold transition-all ${
+                            className={`relative flex items-center gap-2 overflow-hidden rounded-2xl px-8 py-4 text-sm font-semibold transition-all ${
                                 activeTab === tab
-                                    ? 'bg-[#152538] text-white shadow-[0_0_15px_rgba(45,99,214,0.3)] border border-[#2D63D6]/30'
-                                    : 'bg-[#091724] text-[#A9B4C0] hover:bg-[#152538] hover:text-white border border-transparent'
+                                    ? 'glass-card text-white shadow-[0_0_15px_rgba(45,99,214,0.3)] border-[#2D63D6]/30'
+                                    : 'glass-card text-[#A9B4C0] hover:bg-[#152538]/70 hover:text-white border border-transparent'
                             }`}
                         >
+                            {activeTab === tab ? (
+                                <motion.span
+                                    layoutId="portfolio-tab-active"
+                                    className="absolute inset-0 -z-10 rounded-2xl bg-gradient-to-r from-[#1A3354]/75 to-[#173B67]/75"
+                                    transition={{ type: 'spring', stiffness: 350, damping: 28 }}
+                                    aria-hidden="true"
+                                />
+                            ) : null}
                             {tab === 'Tech Stack' && (
                                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l9 4.5v11L12 22l-9-4.5v-11L12 2zm0 2.2l-6.8 3.4L12 11l6.8-3.4L12 4.2zm-7.6 5.3v8l6.8 3.3v-8l-6.8-3.3zm15.2 0l-6.8 3.3v8l6.8-3.3v-8z"/></svg>
                             )}
@@ -73,7 +81,7 @@ export default function PortfolioShowcase({ projects }: PortfolioShowcaseProps) 
                                 {projects.map((project) => (
                                     <article
                                         key={project.title}
-                                        className="overflow-hidden rounded-3xl border border-white/10 bg-[#091724]/85 text-left shadow-[0_18px_40px_rgba(3,9,16,0.35)]"
+                                        className="glass-card overflow-hidden rounded-3xl text-left shadow-[0_18px_40px_rgba(3,9,16,0.35)]"
                                     >
                                         <div className="relative aspect-video overflow-hidden bg-[#0B1E2E]">
                                             <img
@@ -143,7 +151,7 @@ export default function PortfolioShowcase({ projects }: PortfolioShowcaseProps) 
                                 {techStack.map((tech) => (
                                     <div
                                         key={tech.name}
-                                        className="flex flex-col items-center justify-center gap-4 rounded-3xl bg-[#091724] border border-white/5 p-8 transition-transform hover:-translate-y-1 hover:border-[#2D63D6]/30 hover:shadow-[0_0_30px_rgba(45,99,214,0.15)]"
+                                        className="glass-card flex flex-col items-center justify-center gap-4 rounded-3xl p-8 transition-transform hover:-translate-y-1 hover:border-[#2D63D6]/30 hover:shadow-[0_0_30px_rgba(45,99,214,0.15)]"
                                     >
                                         <img src={tech.icon} alt={tech.name} className="h-16 w-16 object-contain" />
                                         <span className="text-sm font-semibold text-[#E6EDF4]">{tech.name}</span>
@@ -158,7 +166,7 @@ export default function PortfolioShowcase({ projects }: PortfolioShowcaseProps) 
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: -10 }}
-                                className="text-[#A9B4C0] py-20 bg-[#091724] rounded-3xl border border-white/5"
+                                className="glass-card rounded-3xl py-20 text-[#A9B4C0]"
                             >
                                 Content for Certificates coming soon...
                             </motion.div>

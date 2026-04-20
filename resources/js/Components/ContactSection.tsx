@@ -2,7 +2,7 @@ import Button from '@/Components/ui/Button';
 
 export default function ContactSection() {
     return (
-        <section id="contact" className="section-surface bg-[#05131E] pb-24 pt-20 sm:pb-32 sm:pt-24">
+        <section id="contact" className="section-surface glass-surface bg-[#05131E]/48 pb-24 pt-20 sm:pb-32 sm:pt-24">
             <div className="mx-auto grid w-full max-w-6xl gap-16 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
                 <div className="reveal-up lg:col-span-5 space-y-8">
                     <div className="flex items-center gap-4">

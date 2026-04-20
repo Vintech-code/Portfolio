@@ -9,7 +9,7 @@ interface AboutSectionProps {
 
 export default function AboutSection({ services, stats }: AboutSectionProps) {
     return (
-        <section id="about" className="relative border-b border-white/5 bg-[#05131E] py-20 sm:py-32">
+        <section id="about" className="section-surface glass-surface relative border-b border-white/5 bg-[#05131E]/50 py-20 sm:py-32">
             <div className="mx-auto grid w-full max-w-6xl gap-16 px-5 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-8 lg:px-8">
                 
                 {/* Text Content - Minimal & Editorial */}

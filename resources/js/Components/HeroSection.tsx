@@ -6,6 +6,7 @@ import Button from '@/Components/ui/Button';
 interface HeroSectionProps {
     name: string;
     title: string;
+    subtitle?: string;
     greeting: string;
     portraitSrc: string;
 }
@@ -13,13 +14,14 @@ interface HeroSectionProps {
 export default function HeroSection({
     name,
     title,
+    subtitle,
     greeting,
     portraitSrc,
 }: HeroSectionProps) {
     return (
         <section
             id="home"
-            className="section-surface relative overflow-hidden border-b border-white/5 bg-[radial-gradient(circle_at_76%_28%,rgba(45,99,214,0.20),transparent_36%),linear-gradient(180deg,#071826_0%,#081b2b_100%)] pt-24 lg:pt-32"
+            className="section-surface glass-surface relative overflow-hidden border-b border-white/5 bg-[radial-gradient(circle_at_76%_28%,rgba(45,99,214,0.24),transparent_36%),linear-gradient(180deg,rgba(7,24,38,0.58)_0%,rgba(8,27,43,0.42)_100%)] pt-24 lg:pt-32"
         >
             <div className="mx-auto grid w-full max-w-[1320px] gap-6 px-5 pb-2 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-10 lg:px-8 lg:pb-0">
                 <div className="reveal-up space-y-5 text-center lg:max-w-[620px] lg:space-y-8 lg:text-left">
@@ -38,13 +40,18 @@ export default function HeroSection({
                         <h1 className="text-[40px] font-extrabold leading-[1] tracking-tight text-[#F5F7FA] sm:text-[64px] lg:text-[66px] lg:whitespace-nowrap">
                             {title}
                         </h1>
+                        {subtitle ? (
+                            <p className="mx-auto max-w-[560px] pt-3 text-sm leading-7 text-[#A9B4C0] sm:text-base lg:mx-0">
+                                {subtitle}
+                            </p>
+                        ) : null}
                     </div>
                     <div className="flex flex-wrap items-center justify-center gap-4 pt-5 lg:justify-start lg:pt-4">
                         <Button href="#contact" variant="primary" className="min-w-[148px]">
-                            Got a project?
+                            Book a 15-min call
                         </Button>
                         <Button href="#projects" variant="secondary" className="min-w-[148px]">
-                            My resume
+                            View case studies
                         </Button>
                     </div>
                 </div>
@@ -81,11 +88,6 @@ export default function HeroSection({
                             <SiReact size={32} className="text-white" />
                         </div>
                     </div>
-
-                    {/* Decorative Geometric Dots */}
-                    <div className="absolute right-1/4 top-10 h-3 w-3 rounded-full bg-red-400 blur-[1px]" />
-                    <div className="absolute bottom-1/4 left-1/3 h-2 w-2 rounded-full bg-cyan-400 blur-[1px]" />
-                    <div className="absolute right-8 top-1/4 h-3 w-3 rounded-full bg-yellow-400 blur-[1px]" />
 
                     <img
                         src={portraitSrc}

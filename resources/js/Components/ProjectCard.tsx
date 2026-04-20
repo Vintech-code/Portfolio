@@ -1,5 +1,4 @@
 import Button from '@/Components/ui/Button';
-import TagPill from '@/Components/ui/TagPill';
 import { Project } from '@/types';
 
 interface ProjectCardProps {
@@ -30,6 +29,25 @@ export default function ProjectCard({ project, reverse = false }: ProjectCardPro
                 <p className="max-w-xl text-base leading-8 text-[#A9B4C0]">
                     {project.description}
                 </p>
+                {project.problem || project.solution || project.outcome ? (
+                    <div className="space-y-2 border-l border-[#2D63D6]/30 pl-4">
+                        {project.problem ? (
+                            <p className="text-sm text-[#C8D4DF]">
+                                <span className="font-semibold text-[#8FB1F0]">Problem:</span> {project.problem}
+                            </p>
+                        ) : null}
+                        {project.solution ? (
+                            <p className="text-sm text-[#C8D4DF]">
+                                <span className="font-semibold text-[#8FB1F0]">Solution:</span> {project.solution}
+                            </p>
+                        ) : null}
+                        {project.outcome ? (
+                            <p className="text-sm text-[#C8D4DF]">
+                                <span className="font-semibold text-[#8FB1F0]">Outcome:</span> {project.outcome}
+                            </p>
+                        ) : null}
+                    </div>
+                ) : null}
                 <div className="flex flex-wrap items-center gap-6 pt-4">
                     <Button href={project.githubUrl} target="_blank" rel="noreferrer" variant="primary">
                         Source Code
