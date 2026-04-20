@@ -1,0 +1,14 @@
+<svg width="920" height="540" viewBox="0 0 920 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="540" fill="#091522"/>
+  <rect x="32" y="40" width="856" height="460" fill="#0F2235"/>
+  <text x="56" y="92" fill="#F5F7FA" font-size="28" font-family="monospace">Hit!</text>
+  <text x="56" y="134" fill="#9CC1DE" font-size="22" font-family="monospace">Enter a location to strike i.e., 'A2' from A-J and 0-9:</text>
+  <text x="56" y="176" fill="#F5F7FA" font-size="28" font-family="monospace">Miss!</text>
+  <text x="56" y="218" fill="#9CC1DE" font-size="22" font-family="monospace">Enter a location to strike i.e., 'A2' from A-J and 0-9:</text>
+  <rect x="486" y="84" width="372" height="360" fill="#0A1828" stroke="#2C4458"/>
+  <path d="M525 130H820M525 178H820M525 226H820M525 274H820M525 322H820" stroke="#2C4458"/>
+  <path d="M560 104V408M620 104V408M680 104V408M740 104V408M800 104V408" stroke="#2C4458"/>
+  <circle cx="620" cy="226" r="12" fill="#FF7A59"/>
+  <circle cx="740" cy="274" r="12" fill="#FF7A59"/>
+  <circle cx="800" cy="322" r="12" fill="#FF7A59"/>
+</svg>

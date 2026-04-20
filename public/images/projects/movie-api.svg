@@ -1,0 +1,13 @@
+<svg width="920" height="540" viewBox="0 0 920 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="540" fill="#0B1725"/>
+  <rect x="42" y="42" width="836" height="456" fill="#101F31" stroke="#223A50"/>
+  <rect x="74" y="82" width="230" height="360" fill="#131313"/>
+  <rect x="322" y="82" width="230" height="360" fill="#222"/>
+  <rect x="570" y="82" width="230" height="360" fill="#111826"/>
+  <text x="96" y="410" fill="#F5F7FA" font-size="20" font-family="sans-serif">The Godfather</text>
+  <text x="366" y="410" fill="#F5F7FA" font-size="20" font-family="sans-serif">Top Gun</text>
+  <text x="602" y="410" fill="#F5F7FA" font-size="20" font-family="sans-serif">Sci-Fi Picks</text>
+  <circle cx="195" cy="240" r="56" fill="#2D2D2D"/>
+  <circle cx="442" cy="240" r="56" fill="#3A2C1E"/>
+  <rect x="640" y="210" width="90" height="68" rx="8" fill="#223A50"/>
+</svg>

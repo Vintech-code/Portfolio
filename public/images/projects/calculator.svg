@@ -1,0 +1,15 @@
+<svg width="920" height="540" viewBox="0 0 920 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="540" fill="#091522"/>
+  <rect x="42" y="42" width="836" height="456" fill="#0C1C2D" stroke="#223A50"/>
+  <rect x="70" y="80" width="780" height="380" fill="#101D2C"/>
+  <text x="96" y="130" fill="#67A8D8" font-size="22" font-family="monospace">if (prompt === '+') {</text>
+  <text x="96" y="170" fill="#F5F7FA" font-size="22" font-family="monospace">  console.log('The result is ' + (a + b));</text>
+  <text x="96" y="210" fill="#67A8D8" font-size="22" font-family="monospace">} else if (prompt === '/') {</text>
+  <text x="96" y="250" fill="#F5F7FA" font-size="22" font-family="monospace">  console.log('The result is ' + (a / b));</text>
+  <text x="96" y="290" fill="#67A8D8" font-size="22" font-family="monospace">}</text>
+  <rect x="510" y="92" width="314" height="344" fill="#0A1420" stroke="#2C4458"/>
+  <text x="540" y="142" fill="#9CC1DE" font-size="20" font-family="monospace">1 2 3 +</text>
+  <text x="540" y="192" fill="#9CC1DE" font-size="20" font-family="monospace">4 5 6 -</text>
+  <text x="540" y="242" fill="#9CC1DE" font-size="20" font-family="monospace">7 8 9 *</text>
+  <text x="540" y="292" fill="#FF7A59" font-size="20" font-family="monospace">0 . = /</text>
+</svg>
